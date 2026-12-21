@@ -1,145 +1,759 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASEOVA | Design Your Case</title>
 
-    <meta name="description"
-          content="Online courses for students">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
-    <title>Online Learning Platform</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #f0f4f8;
-            color: #222;
-        }
+:root {
+    --pink: #edb9c7;
+    --dark: #493b43;
+    --cream: #fffaf7;
+    --lavender: #e9e2f5;
+}
 
-        header {
-            background-color: #173b68;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        nav {
-            background-color: #24558b;
-            padding: 15px;
-            text-align: center;
-        }
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-            font-weight: bold;
-        }
+nav {
+    height: 78px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,250,247,.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #f2e6e8;
+}
 
-        main {
-            padding: 25px;
-        }
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
 
-        article, aside {
-            background-color: white;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 10px;
-        }
+.logo span {
+    color: #d68ca4;
+}
 
-        img {
-            width: 100%;
-            max-width: 500px;
-            border-radius: 10px;
-        }
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    margin-left: 28px;
+    font-size: 13px;
+}
 
-        mark {
-            background-color: yellow;
-        }
+nav a:hover {
+    color: #c77d98;
+}
 
-        footer {
-            background-color: #173b68;
-            color: white;
-            text-align: center;
-            padding: 15px;
-        }
-    </style>
+.hero {
+    min-height: 570px;
+    padding: 70px 9%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+    background:
+      radial-gradient(circle at 85% 20%, #f3dce5 0, transparent 35%),
+      linear-gradient(120deg,#fffaf7,#f7edf2);
+}
+
+.eyebrow {
+    color: #c17d97;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px,6vw,76px);
+    line-height: 1.12;
+    font-weight: 500;
+}
+
+.hero h1 em {
+    color: #c77f9b;
+}
+
+.hero p {
+    color: #887b81;
+    line-height: 1.8;
+    margin: 22px 0 30px;
+    max-width: 440px;
+}
+
+.btn {
+    display: inline-block;
+    border: none;
+    background: #493b43;
+    color: white;
+    padding: 15px 27px;
+    border-radius: 30px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #c77f9b;
+    transform: translateY(-3px);
+}
+
+.hero-art {
+    min-height: 390px;
+    border-radius: 48% 48% 20px 20px;
+    background: linear-gradient(145deg,#efd5df,#e8dff2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-art::before {
+    content: "✿";
+    position: absolute;
+    font-size: 260px;
+    color: rgba(255,255,255,.35);
+}
+
+.hero-case {
+    width: 175px;
+    height: 300px;
+    border: 8px solid #fff8f5;
+    border-radius: 35px;
+    background: linear-gradient(145deg,#f9dce5,#e8c4d4);
+    box-shadow: 15px 20px 35px #9d778755;
+    transform: rotate(-9deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    z-index: 1;
+}
+
+.section {
+    padding: 85px 9%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading small {
+    color: #c17d97;
+    letter-spacing: 4px;
+    font-size: 10px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+.collections {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 24px;
+}
+
+.collection-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 10px 35px #5d3d4810;
+    transition: .3s;
+}
+
+.collection-card:hover {
+    transform: translateY(-8px);
+}
+
+.collection-image {
+    height: 230px;
+    display: grid;
+    place-items: center;
+    font-size: 75px;
+}
+
+.collection-card:nth-child(1) .collection-image {
+    background: #f5dce5;
+}
+
+.collection-card:nth-child(2) .collection-image {
+    background: #e8e1f5;
+}
+
+.collection-card:nth-child(3) .collection-image {
+    background: #f4e8d8;
+}
+
+.collection-info {
+    padding: 22px;
+}
+
+.collection-info h3 {
+    font-family: 'Playfair Display',serif;
+    font-size: 22px;
+}
+
+.collection-info p {
+    color: #998b91;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* DESIGN STUDIO */
+
+.studio {
+    background: #f7eff2;
+}
+
+.studio-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: stretch;
+}
+
+.preview-panel, .controls-panel {
+    background: #fffaf8;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 12px 35px #5d3d480c;
+}
+
+.preview-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 520px;
+}
+
+.preview-title {
+    font-family: 'Playfair Display',serif;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.phone {
+    width: 205px;
+    height: 365px;
+    border: 9px solid #fff;
+    border-radius: 38px;
+    background: #f3d9e3;
+    box-shadow: 0 15px 35px #63465335;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: background .3s;
+}
+
+.camera {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #ffffff75;
+    border: 2px solid #ffffff90;
+}
+
+.camera::before, .camera::after {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #443d49;
+    border: 3px solid #aaa0aa;
+}
+
+.camera::before {
+    top: 5px;
+    left: 5px;
+}
+
+.camera::after {
+    bottom: 5px;
+    right: 5px;
+}
+
+.case-design {
+    font-family: 'Playfair Display',serif;
+    font-size: 25px;
+    text-align: center;
+    word-break: break-word;
+    max-width: 150px;
+    padding: 8px;
+}
+
+.sticker-display {
+    position: absolute;
+    bottom: 55px;
+    font-size: 35px;
+}
+
+.upload-display {
+    position: absolute;
+    bottom: 105px;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: none;
+}
+
+.controls-panel h3 {
+    font-family: 'Playfair Display',serif;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.control-group {
+    margin-bottom: 23px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+input[type="text"], select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #eadde1;
+    border-radius: 10px;
+    background: white;
+    outline: none;
+    font-family: inherit;
+}
+
+input:focus, select:focus {
+    border-color: #ce8da4;
+}
+
+.colors {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.color {
+    height: 32px;
+    width: 32px;
+    border-radius: 50%;
+    border: 3px solid white;
+    outline: 1px solid #dfd0d5;
+    cursor: pointer;
+}
+
+.color:hover {
+    outline: 2px solid #c77f9b;
+    transform: scale(1.1);
+}
+
+.stickers {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sticker {
+    border: 1px solid #efdae2;
+    background: #fff;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.sticker:hover {
+    background: #f8e5ec;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #c77f9b;
+}
+
+.upload {
+    font-size: 12px;
+    width: 100%;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.action-buttons button {
+    flex: 1;
+}
+
+.secondary {
+    background: #f0e4e9;
+    color: #59444e;
+}
+
+.price {
+    margin: 18px 0;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+footer {
+    background: #493b43;
+    color: white;
+    padding: 45px 9%;
+    text-align: center;
+}
+
+footer h2 {
+    font-family: 'Playfair Display',serif;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #e3cdd5;
+    line-height: 2;
+}
+
+@media(max-width:800px) {
+    nav {
+        padding: 0 5%;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 11px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 7%;
+    }
+
+    .hero-art {
+        min-height: 330px;
+    }
+
+    .collections {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+}
+
+@media(max-width:420px) {
+    .logo {
+        font-size: 22px;
+    }
+
+    nav a {
+        margin-left: 7px;
+        font-size: 10px;
+    }
+
+    .preview-panel, .controls-panel {
+        padding: 20px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <h1>Welcome to Online Learning</h1>
-    <p>Learn New Skills and Build Your Future</p>
-    <p>Created by: Samyuktha B M</p>
-</header>
-
 <nav>
-    <a href="#home">Home</a>
-    <a href="#courses">Courses</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <div class="logo">CASE<span>OVA.</span></div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#studio">Design</a>
+    </div>
 </nav>
 
-<main id="home">
+<!-- HOME -->
 
-    <article id="courses">
-        <h2>Our Online Courses</h2>
-
-        <img src="images/course.jpg"
-             alt="Students learning online">
-
+<section class="hero" id="home">
+    <div>
+        <div class="eyebrow">YOUR PHONE, YOUR PERSONALITY</div>
+        <h1>Little things.<br><em>Big style.</em></h1>
         <p>
-            Welcome to our online learning platform.
-            We provide <strong>quality education</strong>
-            for all students.
+            Create a phone case that feels like you.
+            Pick your favourite colours, add cute stickers
+            and design something completely unique.
         </p>
+        <a href="#studio" class="btn">Create Your Case ↗️</a>
+    </div>
 
-        <p>
-            Learn programming, web development and
-            computer skills through <em>online classes</em>.
-        </p>
+    <div class="hero-art">
+        <div class="hero-case">✿</div>
+    </div>
+</section>
 
-        <p>
-            <mark>Admissions are now open!</mark>
-        </p>
+<!-- COLLECTION -->
 
-        <h3>Available Courses</h3>
+<section class="section" id="collection">
+    <div class="section-heading">
+        <small>THE CASEOVA EDIT</small>
+        <h2>Made for your mood.</h2>
+    </div>
 
-        <ul>
-            <li>HTML and CSS</li>
-            <li>Java Programming</li>
-            <li>Python Programming</li>
-            <li>Artificial Intelligence</li>
-        </ul>
+    <div class="collections">
+        <div class="collection-card">
+            <div class="collection-image">🌷</div>
+            <div class="collection-info">
+                <h3>Coquette Dreams</h3>
+                <p>Soft pinks, bows and pretty details.</p>
+            </div>
+        </div>
 
-        <p>
-            Visit
-            <a href="https://www.w3schools.com/">
-                W3Schools
-            </a>
-            to learn more.
-        </p>
-    </article>
+        <div class="collection-card">
+            <div class="collection-image">🦢</div>
+            <div class="collection-info">
+                <h3>Lavender Love</h3>
+                <p>Dreamy shades and elegant designs.</p>
+            </div>
+        </div>
 
-    <aside id="about">
-        <h2>About Us</h2>
-        <p>
-            Our platform helps students improve
-            their knowledge and technical skills.
-        </p>
-    </aside>
+        <div class="collection-card">
+            <div class="collection-image">🧸</div>
+            <div class="collection-info">
+                <h3>Sweet Memories</h3>
+                <p>Personal touches made with love.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-</main>
+<!-- DESIGN STUDIO -->
 
-<footer id="contact">
-    <p>Contact: onlinelearning@gmail.com</p>
-    <p>Designed by Samyuktha B M</p>
-    <p>Copyright 2026 Online Learning Platform</p>
+<section class="section studio" id="studio">
+    <div class="section-heading">
+        <small>THE CREATIVE CORNER</small>
+        <h2>Design your own case.</h2>
+    </div>
+
+    <div class="studio-layout">
+
+        <div class="preview-panel">
+            <div class="preview-title">Your little masterpiece ♡</div>
+
+            <div class="phone" id="phone">
+                <div class="camera"></div>
+                <div class="case-design" id="caseText">Your Name</div>
+                <img class="upload-display" id="photoPreview">
+                <div class="sticker-display" id="stickerDisplay">🎀</div>
+            </div>
+
+            <div class="price">₹499 <small style="font-size:11px;color:#9b858e">/ demo price</small></div>
+        </div>
+
+        <div class="controls-panel">
+            <h3>Make it yours ♡</h3>
+
+            <div class="control-group">
+                <label>01. YOUR NAME / TEXT</label>
+                <input type="text" id="nameInput" placeholder="Enter your name..." maxlength="20">
+            </div>
+
+            <div class="control-group">
+                <label>02. CHOOSE YOUR CASE COLOUR</label>
+                <div class="colors">
+                    <button class="color" style="background:#f3d9e3" onclick="changeColor('#f3d9e3')"></button>
+                    <button class="color" style="background:#dfd5f1" onclick="changeColor('#dfd5f1')"></button>
+                    <button class="color" style="background:#d9e9df" onclick="changeColor('#d9e9df')"></button>
+                    <button class="color" style="background:#f5e6c9" onclick="changeColor('#f5e6c9')"></button>
+                    <button class="color" style="background:#d8e6f1" onclick="changeColor('#d8e6f1')"></button>
+                    <button class="color" style="background:#e9d7cc" onclick="changeColor('#e9d7cc')"></button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>03. SELECT YOUR FONT</label>
+                <select id="fontSelect" onchange="changeFont()">
+                    <option value="'Playfair Display',serif">Elegant Serif</option>
+                    <option value="'DM Sans',sans-serif">Modern Simple</option>
+                    <option value="cursive">Cute Handwriting</option>
+                    <option value="Georgia,serif">Classic Style</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>04. ADD YOUR FAVOURITE STICKER</label>
+                <div class="stickers">
+                    <button class="sticker" onclick="addSticker('🎀')">🎀</button>
+                    <button class="sticker" onclick="addSticker('🦢')">🦢</button>
+                    <button class="sticker" onclick="addSticker('🧿')">🧿</button>
+                    <button class="sticker" onclick="addSticker('🌷')">🌷</button>
+                    <button class="sticker" onclick="addSticker('🦋')">🦋</button>
+                    <button class="sticker" onclick="addSticker('✨')">✨</button>
+                    <button class="sticker" onclick="addSticker('♡')">♡</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>05. TEXT SIZE</label>
+                <input type="range" id="sizeInput" min="16" max="38" value="25" oninput="changeSize()">
+            </div>
+
+            <div class="control-group">
+                <label>06. UPLOAD YOUR PHOTO</label>
+                <input class="upload" type="file" id="photoInput" accept="image/png,image/jpeg,image/webp">
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn" onclick="saveDesign()">Save Design ♡</button>
+                <button class="btn secondary" onclick="resetDesign()">Reset</button>
+            </div>
+
+            <p id="message" style="font-size:12px;color:#bd7892;margin-top:15px"></p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h2>CASEOVA.</h2>
+    <p>Designed with love. Made by you. ♡</p>
+    <p>©️ 2026 CASEOVA | College Project</p>
 </footer>
+
+<script>
+const phone = document.getElementById("phone");
+const caseText = document.getElementById("caseText");
+const stickerDisplay = document.getElementById("stickerDisplay");
+const photoPreview = document.getElementById("photoPreview");
+const message = document.getElementById("message");
+
+let currentColor = "#f3d9e3";
+let currentSticker = "🎀";
+
+document.getElementById("nameInput").addEventListener("input", function() {
+    caseText.textContent = this.value || "Your Name";
+});
+
+function changeColor(color) {
+    currentColor = color;
+    phone.style.background = color;
+}
+
+function addSticker(sticker) {
+    currentSticker = sticker;
+    stickerDisplay.textContent = sticker;
+}
+
+function changeFont() {
+    caseText.style.fontFamily =
+        document.getElementById("fontSelect").value;
+}
+
+function changeSize() {
+    caseText.style.fontSize =
+        document.getElementById("sizeInput").value + "px";
+}
+
+document.getElementById("photoInput").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (file.size > 3 * 1024 * 1024) {
+        message.textContent = "Please choose an image under 3 MB.";
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        photoPreview.src = e.target.result;
+        photoPreview.style.display = "block";
+        message.textContent = "Photo added successfully ♡";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+function saveDesign() {
+    const design = {
+        name: document.getElementById("nameInput").value,
+        color: currentColor,
+        sticker: currentSticker,
+        font: document.getElementById("fontSelect").value,
+        size: document.getElementById("sizeInput").value
+    };
+
+    try {
+        localStorage.setItem("caseovaDesign", JSON.stringify(design));
+        message.textContent = "Your design has been saved! ♡";
+    } catch(error) {
+        message.textContent = "Unable to save this design.";
+    }
+}
+
+function resetDesign() {
+    document.getElementById("nameInput").value = "";
+    document.getElementById("fontSelect").selectedIndex = 0;
+    document.getElementById("sizeInput").value = 25;
+    document.getElementById("photoInput").value = "";
+
+    currentColor = "#f3d9e3";
+    currentSticker = "🎀";
+
+    phone.style.background = currentColor;
+    caseText.textContent = "Your Name";
+    caseText.style.fontFamily = "'Playfair Display',serif";
+    caseText.style.fontSize = "25px";
+    stickerDisplay.textContent = currentSticker;
+
+    photoPreview.removeAttribute("src");
+    photoPreview.style.display = "none";
+
+    message.textContent = "Design reset successfully ♡";
+}
+</script>
 
 </body>
 </html>
